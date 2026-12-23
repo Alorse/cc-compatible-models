@@ -16,6 +16,7 @@ A comprehensive reference guide for developers using **Claude Code** with offici
 | **StepFun** | Direct | Step-3.5-Flash, Step-3 | Step Plan (from $6.99/mo) |
 | **SiliconFlow** | Gateway | Hosted DeepSeek, GLM, Qwen, Kimi | — |
 | **OpenRouter** | Gateway | 200+ models from all providers | — |
+| **dl.new** | Gateway | DeepSeek V4.1 Flash, Kimi K3.1, Hy4 Flash, GLM 5.3 Flash | Flat weekly plans (free tier, from $3/mo) |
 | **Ollama** | Local / Cloud | Open-source models, free | Free (local) |
 
 ---
@@ -283,6 +284,38 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL="anthropic/claude-sonnet-4.6"
 
 ---
 
+### dl.new (Multi-Provider, flat monthly plans)
+
+Open models in Claude Code on a flat monthly plan with a fixed weekly token allowance: DeepSeek V4.1 Flash on every plan, Hy4 Flash and GLM 5.3 Flash on Starter and up, Kimi K3.1 on Plus and Max.
+
+**One-line setup:**
+```bash
+curl -fsSL https://dl.new | sh
+dl claude
+```
+
+`dl claude` signs you in through the browser and starts your own Claude Code with the endpoint and models set for that session only; it writes nothing under `~/.claude`.
+
+**Manual configuration** (key from [dl.new/keys](https://dl.new/keys), starts with `dl_sk_`):
+```bash
+export ANTHROPIC_BASE_URL="https://api.dl.new/anthropic"
+export ANTHROPIC_AUTH_TOKEN="YOUR_DL_KEY"
+export ANTHROPIC_MODEL="deepseek/deepseek-v4.1-flash-1214"
+```
+
+**Model roles** (what `dl claude` maps; a role whose model isn't on your plan stays on DeepSeek):
+```bash
+export ANTHROPIC_DEFAULT_SONNET_MODEL="deepseek/deepseek-v4.1-flash-1214"  # Sonnet and default, every plan
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="tencent/hy4-flash"                    # Starter, Plus, Max
+export ANTHROPIC_DEFAULT_OPUS_MODEL="moonshotai/kimi-k3.1-pro"              # Plus, Max
+```
+
+*Note: Leave `ANTHROPIC_API_KEY` unset. Requests pause at the weekly limit (resets Monday 00:00 UTC); there are no overage charges.*
+
+[Claude Code docs](https://dl.new/docs/claude-code)
+
+---
+
 ## Coding Plans & Subscriptions
 
 Several providers offer subscription plans with flat-rate usage for Claude Code, typically measured in requests within a 5-hour rolling window.
@@ -386,6 +419,22 @@ Plans include CLI and developer tools, priority compute, and 5-hour rolling toke
 Local model execution is always unlimited and free on all plans. Cloud usage resets every 5 hours (session) and weekly.
 
 [Ollama Cloud pricing &rarr;](https://ollama.com/pricing)
+
+---
+
+### dl.new — Weekly Plans
+
+| Plan | Price | Tokens / week (95.5% caching applied) |
+| :--- | :--- | :--- |
+| Free | $0, no card | 10M DeepSeek |
+| Lite | $3/mo | 25M DeepSeek |
+| Starter | $7/mo | 62M DeepSeek, or 100M Hy4, or 20M GLM |
+| Plus | $20/mo | 300M DeepSeek, or 450M Hy4, or 90M GLM, plus 1.5M Kimi |
+| Max | $60/mo | 1B DeepSeek, or 1.5B Hy4, or 300M GLM, plus 4M Kimi |
+
+One weekly budget shared by DeepSeek, Hy4 and GLM at fixed rates; Kimi is a separate allowance. Resets Monday 00:00 UTC, no 5-hour window, no overage. 50% off the first month on Starter, Plus and Max. Ultra Fast plans (DeepSeek only, up to 1,200 tok/s) from $60/mo.
+
+[dl.new pricing &rarr;](https://dl.new/pricing)
 
 ---
 
