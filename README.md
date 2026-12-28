@@ -16,6 +16,7 @@ A comprehensive reference guide for developers using **Claude Code** with offici
 | **StepFun** | Direct | Step-3.5-Flash, Step-3 | Step Plan (from $6.99/mo) |
 | **SiliconFlow** | Gateway | Hosted DeepSeek, GLM, Qwen, Kimi | — |
 | **OpenRouter** | Gateway | 200+ models from all providers | — |
+| **Vooqi API (伍六七API)** | Gateway | Claude-group model IDs (see provider guide) | — |
 | **Ollama** | Local / Cloud | Open-source models, free | Free (local) |
 
 ---
@@ -280,6 +281,26 @@ export ANTHROPIC_AUTH_TOKEN="YOUR_OPENROUTER_KEY"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="anthropic/claude-opus-4.7"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="anthropic/claude-sonnet-4.6"
 ```
+
+### Vooqi API (伍六七API)
+
+The provider documents Claude Code access through its Anthropic-compatible Messages endpoint. Create a key assigned to a **Claude group**; GPT-group keys do not support this route.
+
+**Configuration:**
+```json
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://vooqi.xyz",
+    "ANTHROPIC_AUTH_TOKEN": "YOUR_VOOQI_CLAUDE_GROUP_KEY",
+    "ANTHROPIC_MODEL": "claude-sonnet-5-5",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}
+```
+
+Use the root URL above; the client appends `/v1/messages`. The model ID is the provider's documented example: use a model available to your selected key and group. Availability, rates and limits vary by group. This is a documentation-based configuration, not a runtime-tested compatibility claim; support for every Claude Code feature is not guaranteed.
+
+[Provider setup guide](https://vooqi.xyz/docs/#claude-code) · [Plain-text guide](https://vooqi.xyz/docs/guide.md)
 
 ---
 
